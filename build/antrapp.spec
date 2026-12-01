@@ -1,4 +1,9 @@
+import os
+
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(SPEC)))
+ICONO = os.path.join(RAIZ, "build", "antrapp.ico")
 
 datas = [
     ("aplicacion/plantillas", "aplicacion/plantillas"),
@@ -51,6 +56,7 @@ exe = EXE(
     upx=False,
     console=False,
     disable_windowed_traceback=False,
+    icon=ICONO if os.path.exists(ICONO) else None,
 )
 
 coll = COLLECT(

@@ -2,7 +2,7 @@
 
 {% block titulo %}Configuración{% endblock %}
 {% block encabezado %}Configuración{% endblock %}
-{% block subtitulo %}Identidad del profesional, ecuación por defecto y respaldo local{% endblock %}
+{% block subtitulo %}Identidad del profesional, apariencia y respaldo local{% endblock %}
 
 {% block contenido %}
 <div class="dos-columnas angostas">
@@ -32,6 +32,16 @@
   </form>
 
   <div class="columna">
+    <section class="bloque">
+      <h2>Apariencia</h2>
+      <p class="ayuda">El tema se guarda en este equipo y se aplica de inmediato.</p>
+      <div class="selector-tema" role="group" aria-label="Tema de la interfaz">
+        <button type="button" data-tema-opcion="claro" aria-pressed="false">Claro</button>
+        <button type="button" data-tema-opcion="oscuro" aria-pressed="false">Oscuro</button>
+        <button type="button" data-tema-opcion="sistema" aria-pressed="false">Sistema</button>
+      </div>
+    </section>
+
     <section class="bloque">
       <h2>Respaldo de datos</h2>
       <p class="ayuda">

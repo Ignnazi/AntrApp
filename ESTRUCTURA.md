@@ -73,6 +73,7 @@ pindorito/
 │   │   ├── config.html          Configuración y respaldo (RF09)
 │   │   └── pdf/reporte.html     Plantilla del informe
 │   └── estaticos/
+│       ├── logo.svg             Marca vectorial
 │       ├── css/estilos.css      Sistema visual completo
 │       └── js/
 │           ├── comun.js         Utilidades compartidas

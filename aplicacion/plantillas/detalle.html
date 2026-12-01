@@ -4,7 +4,7 @@
 {% block encabezado %}{{ evaluado.nombre_completo }}{% endblock %}
 {% block subtitulo %}{{ evaluado.rut_id }} · {{ 'Masculino' if evaluado.sexo == 'M' else 'Femenino' }}{% endblock %}
 {% block acciones %}
-  <a href="/nuevo?evaluado_id={{ evaluado.id }}" class="boton primario">Nueva medición</a>
+  <a href="/nuevo?evaluado_id={{ evaluado.id }}" class="boton primario">Nueva medida</a>
 {% endblock %}
 
 {% block contenido %}
@@ -24,7 +24,7 @@
     <span class="metrica-etiqueta">ICC · {{ ultima.resultado.clasificacion_icc if ultima.resultado }}</span>
   </div>
   <div class="metrica">
-    <span class="metrica-valor">{{ ultima.evaluacion.fecha_evaluacion.strftime('%d-%m-%Y') }}</span>
+    <span class="metrica-valor metrica-fecha">{{ ultima.evaluacion.fecha_evaluacion.strftime('%d-%m-%Y') }}</span>
     <span class="metrica-etiqueta">Última evaluación</span>
   </div>
 </section>

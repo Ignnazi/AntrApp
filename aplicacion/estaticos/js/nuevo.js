@@ -6,6 +6,7 @@
   const alertas = document.getElementById('alertas');
   const insignia = document.getElementById('insignia-ecuacion');
   const botonGuardar = document.getElementById('boton-guardar');
+  const CIRCUNFERENCIA = 2 * Math.PI * 50;
 
   const NOMBRES = {
     faulkner: 'Faulkner',
@@ -50,12 +51,33 @@
     };
   }
 
+  function campoDe(alerta) {
+    if (alerta.campo.startsWith('pliegue.')) {
+      const sitio = alerta.campo.slice(8);
+      return document.querySelector(`[data-valor="${sitio}"]`);
+    }
+    return document.getElementById(alerta.campo);
+  }
+
+  function marcarCampos(lista) {
+    document.querySelectorAll('.fuera').forEach((elemento) => {
+      elemento.classList.remove('fuera');
+    });
+    lista.forEach((alerta) => {
+      const campo = campoDe(alerta);
+      if (campo) campo.classList.add('fuera');
+    });
+  }
+
   function mostrarAlertas(lista) {
+    marcarCampos(lista);
+
     if (!lista.length) {
       alertas.hidden = true;
       alertas.innerHTML = '';
       return;
     }
+
     alertas.hidden = false;
     alertas.innerHTML =
       '<strong>Datos fuera de rango biológico</strong><ul>' +
@@ -75,6 +97,29 @@
       </div>`;
   }
 
+  function anillo(porcentaje, kgGrasa, kgMagra) {
+    const valor = Math.min(Math.max(Number(porcentaje), 0), 100);
+    const recorrido = (valor / 100) * CIRCUNFERENCIA;
+    return `
+      <div class="composicion">
+        <div class="anillo">
+          <svg class="anillo-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="anillo-pista" cx="60" cy="60" r="50"/>
+            <circle class="anillo-trazo" cx="60" cy="60" r="50"
+                    style="stroke-dasharray:${recorrido.toFixed(1)} ${CIRCUNFERENCIA.toFixed(1)}"/>
+          </svg>
+          <div class="anillo-centro">
+            <div class="anillo-valor">${AntrApp.numero(valor)}<span>%</span></div>
+            <div class="anillo-etiqueta">masa grasa</div>
+          </div>
+        </div>
+        <div class="composicion-leyenda">
+          <span><i class="punto grasa"></i>Grasa ${AntrApp.numero(kgGrasa)} kg</span>
+          <span><i class="punto magra"></i>Magra ${AntrApp.numero(kgMagra)} kg</span>
+        </div>
+      </div>`;
+  }
+
   function renderizar(datos) {
     if (!datos.valido) {
       mostrarAlertas(datos.alertas || []);
@@ -88,21 +133,10 @@
     const r = datos.resultado;
     insignia.textContent = NOMBRES[r.formula_utilizada] || r.formula_utilizada;
 
-    let composicion = '';
-    if (r.pct_masa_grasa !== null && r.pct_masa_grasa !== undefined) {
-      const grasa = Math.min(Math.max(Number(r.pct_masa_grasa), 0), 100);
-      composicion = `
-        <div class="composicion">
-          <div class="composicion-barra">
-            <span class="grasa" style="width:${grasa}%"></span>
-            <span class="magra" style="width:${100 - grasa}%"></span>
-          </div>
-          <div class="composicion-leyenda">
-            <span><i class="punto grasa"></i>Grasa ${AntrApp.numero(r.kg_masa_grasa)} kg</span>
-            <span><i class="punto magra"></i>Magra ${AntrApp.numero(r.kg_masa_libre_grasa)} kg</span>
-          </div>
-        </div>`;
-    }
+    const composicion =
+      r.pct_masa_grasa !== null && r.pct_masa_grasa !== undefined
+        ? anillo(r.pct_masa_grasa, r.kg_masa_grasa, r.kg_masa_libre_grasa)
+        : '';
 
     const advertencias = (r.advertencias || []).length
       ? `<div class="alertas">${r.advertencias.map((a) => `<div>${a}</div>`).join('')}</div>`
@@ -115,11 +149,11 @@
       : '';
 
     cuerpo.innerHTML =
+      composicion +
       indicador('IMC', AntrApp.numero(r.imc), ' kg/m²', r.clasificacion_imc) +
       indicador('Índice cintura-cadera', AntrApp.numero(r.icc, 3), '', r.clasificacion_icc,
         r.clasificacion_icc === 'Riesgo elevado' ? 'alerta' : 'ok') +
       indicador('Masa grasa', AntrApp.numero(r.pct_masa_grasa), ' %', r.clasificacion_grasa) +
-      composicion +
       advertencias +
       recomendaciones +
       '<div class="acciones-guardar" id="acciones-guardar"></div>';

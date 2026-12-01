@@ -54,6 +54,7 @@ def generar_pdf(ficha: dict[str, Any], guardar_copia: bool = True) -> bytes:
         )
     )
     imagen_barra = _uri_datos(graficos.barra_imc(getattr(resultado, "imc", None)))
+    imagen_logo = _uri_datos(graficos.logo_png(160))
 
     contexto = {
         "evaluado": evaluado,
@@ -69,6 +70,7 @@ def generar_pdf(ficha: dict[str, Any], guardar_copia: bool = True) -> bytes:
         ],
         "imagen_dona": imagen_dona,
         "imagen_barra": imagen_barra,
+        "imagen_logo": imagen_logo,
         "ecuacion_nombre": ECUACIONES.get(
             getattr(resultado, "formula_utilizada", "") or "", {}
         ).get("nombre", "—"),

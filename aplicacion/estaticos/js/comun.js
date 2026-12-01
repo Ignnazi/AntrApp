@@ -1,4 +1,6 @@
 const AntrApp = (() => {
+  const CLAVE_TEMA = 'antrapp-tema';
+  const PREFERENCIA_OSCURA = '(prefers-color-scheme: dark)';
   let temporizadorAviso = null;
 
   async function peticion(url, opciones = {}) {
@@ -46,5 +48,70 @@ const AntrApp = (() => {
     };
   }
 
-  return { peticion, publicar, avisar, numero, retrasar };
+  function temaGuardado() {
+    try {
+      return localStorage.getItem(CLAVE_TEMA) || 'sistema';
+    } catch {
+      return 'sistema';
+    }
+  }
+
+  function temaEfectivo() {
+    const explicito = document.documentElement.getAttribute('data-tema');
+    if (explicito === 'claro' || explicito === 'oscuro') return explicito;
+    return window.matchMedia(PREFERENCIA_OSCURA).matches ? 'oscuro' : 'claro';
+  }
+
+  function aplicarTema(valor) {
+    if (valor === 'claro' || valor === 'oscuro') {
+      document.documentElement.setAttribute('data-tema', valor);
+    } else {
+      document.documentElement.removeAttribute('data-tema');
+    }
+
+    document.querySelectorAll('[data-tema-opcion]').forEach((boton) => {
+      const activo = boton.dataset.temaOpcion === valor;
+      boton.classList.toggle('activo', activo);
+      boton.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
+
+    const texto = document.getElementById('texto-tema');
+    if (texto) {
+      const efectivo = temaEfectivo();
+      texto.textContent = efectivo === 'oscuro' ? 'Tema oscuro' : 'Tema claro';
+    }
+  }
+
+  function guardarTema(valor) {
+    try {
+      localStorage.setItem(CLAVE_TEMA, valor);
+    } catch {
+      return;
+    }
+    aplicarTema(valor);
+  }
+
+  function alternarTema() {
+    guardarTema(temaEfectivo() === 'oscuro' ? 'claro' : 'oscuro');
+  }
+
+  function iniciarTema() {
+    aplicarTema(temaGuardado());
+    const boton = document.getElementById('boton-tema');
+    if (boton) boton.addEventListener('click', alternarTema);
+    document.querySelectorAll('[data-tema-opcion]').forEach((opcion) => {
+      opcion.addEventListener('click', () => guardarTema(opcion.dataset.temaOpcion));
+    });
+    window.matchMedia(PREFERENCIA_OSCURA).addEventListener('change', () => {
+      if (temaGuardado() === 'sistema') aplicarTema('sistema');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarTema);
+  } else {
+    iniciarTema();
+  }
+
+  return { peticion, publicar, avisar, numero, retrasar, guardarTema, alternarTema };
 })();

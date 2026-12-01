@@ -10,63 +10,68 @@
   body {
     font-family: Helvetica, Arial, sans-serif;
     font-size: 9.5pt;
-    color: #0f172a;
+    color: #0b1f2a;
     line-height: 1.45;
   }
-  .cabecera { width: 100%; border-bottom: 2px solid #2563eb; padding-bottom: 6pt; }
-  .cabecera td { vertical-align: bottom; }
-  .marca { font-size: 18pt; font-weight: bold; color: #2563eb; }
-  .marca-sub { font-size: 8pt; color: #64748b; }
-  .derecha { text-align: right; font-size: 8pt; color: #64748b; }
-  h1 { font-size: 14pt; margin: 14pt 0 2pt 0; color: #0f172a; }
+  .cabecera { width: 100%; border-bottom: 2px solid #0891b2; padding-bottom: 6pt; }
+  .cabecera td { vertical-align: middle; }
+  .marca { font-size: 17pt; font-weight: bold; color: #0b1f2a; letter-spacing: -0.3pt; }
+  .marca em { font-style: normal; color: #0891b2; }
+  .marca-sub { font-size: 8pt; color: #4a6572; }
+  .derecha { text-align: right; font-size: 8pt; color: #4a6572; }
+  h1 { font-size: 14pt; margin: 14pt 0 2pt 0; color: #0b1f2a; }
   h2 {
-    font-size: 10pt;
+    font-size: 9.5pt;
     margin: 14pt 0 6pt 0;
-    color: #2563eb;
+    color: #0891b2;
     text-transform: uppercase;
-    letter-spacing: 0.5pt;
-    border-bottom: 1px solid #e2e8f0;
+    letter-spacing: 0.7pt;
+    border-bottom: 1px solid #cfe8ee;
     padding-bottom: 3pt;
   }
   table.datos { width: 100%; border-collapse: collapse; margin-top: 6pt; }
-  table.datos td { padding: 3pt 4pt; font-size: 9pt; border-bottom: 1px solid #f1f5f9; }
-  table.datos td.etq { color: #64748b; width: 22%; }
+  table.datos td { padding: 3pt 4pt; font-size: 9pt; border-bottom: 1px solid #eaf7fa; }
+  table.datos td.etq { color: #4a6572; width: 22%; }
   table.indicadores { width: 100%; border-collapse: collapse; }
   table.indicadores th {
-    text-align: left; font-size: 8pt; color: #64748b; text-transform: uppercase;
-    border-bottom: 1px solid #e2e8f0; padding: 4pt;
+    text-align: left; font-size: 8pt; color: #4a6572; text-transform: uppercase;
+    letter-spacing: 0.5pt; border-bottom: 1px solid #cfe8ee; padding: 4pt;
   }
-  table.indicadores td { padding: 5pt 4pt; border-bottom: 1px solid #f1f5f9; font-size: 9.5pt; }
-  .valor { font-size: 12pt; font-weight: bold; color: #0f172a; }
-  .clase { font-size: 8pt; color: #64748b; }
+  table.indicadores td { padding: 5pt 4pt; border-bottom: 1px solid #eaf7fa; font-size: 9.5pt; }
+  .valor { font-size: 12pt; font-weight: bold; color: #0b1f2a; }
+  .clase { font-size: 8pt; color: #4a6572; }
   table.graficos { width: 100%; margin-top: 4pt; }
   table.graficos td { vertical-align: middle; }
   .caja {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #f4feff;
+    border: 1px solid #cfe8ee;
     padding: 8pt;
   }
-  .caja-linea { font-size: 9pt; color: #334155; padding: 2pt 0; }
-  .caja-num { font-size: 13pt; font-weight: bold; color: #2563eb; }
+  .caja-linea { font-size: 9pt; color: #4a6572; padding: 2pt 0; }
+  .caja-num { font-size: 13pt; font-weight: bold; color: #0891b2; }
+  .fleco { border-left: 2pt solid #0891b2; padding-left: 7pt; }
   p { margin: 0 0 6pt 0; }
-  .reco p { font-size: 9pt; color: #334155; }
+  .reco p { font-size: 9pt; color: #0b1f2a; }
   .pie {
     margin-top: 16pt;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #cfe8ee;
     padding-top: 6pt;
     font-size: 7.5pt;
-    color: #94a3b8;
+    color: #4a6572;
   }
   .firma { margin-top: 22pt; font-size: 9pt; }
-  .firma .linea { border-top: 1px solid #cbd5e1; width: 55%; padding-top: 3pt; color: #64748b; }
+  .firma .linea { border-top: 1px solid #cfe8ee; width: 55%; padding-top: 3pt; color: #4a6572; }
 </style>
 </head>
 <body>
 
 <table class="cabecera">
   <tr>
+    <td width="56">
+      {% if imagen_logo %}<img src="{{ imagen_logo }}" width="46">{% endif %}
+    </td>
     <td>
-      <div class="marca">AntrApp</div>
+      <div class="marca">antr<em>app</em></div>
       <div class="marca-sub">Evaluación antropométrica estandarizada</div>
     </td>
     <td class="derecha">

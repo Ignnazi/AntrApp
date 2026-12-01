@@ -5,14 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}{{ nombre_app }}{% endblock %} · {{ nombre_app }}</title>
   <link rel="stylesheet" href="/estaticos/css/estilos.css">
+  <link rel="icon" href="/estaticos/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      var guardado = localStorage.getItem('antrapp-tema');
+      if (guardado && guardado !== 'sistema') {
+        document.documentElement.setAttribute('data-tema', guardado);
+      }
+    } catch {}
+  </script>
 </head>
 <body>
   <div class="app">
     <aside class="lateral">
       <div class="marca">
-        <span class="marca-icono">A</span>
+        <svg class="marca-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="var(--superficie-2)" stroke-width="6"/>
+          <circle cx="24" cy="24" r="18" fill="none" stroke="var(--primario)" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="85 28" transform="rotate(-90 24 24)"/>
+          <circle cx="24" cy="24" r="3.6" fill="var(--primario)"/>
+        </svg>
         <span class="marca-texto">
-          <strong>AntrApp</strong>
+          <strong>antr<em>app</em></strong>
           <small>Evaluación antropométrica</small>
         </span>
       </div>
@@ -38,6 +52,13 @@
       <div class="lateral-pie">
         <span class="punto-verde"></span> Modo local · sin conexión
         <small>v{{ version_app }}</small>
+        <button type="button" class="tema-boton" id="boton-tema" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>
+          </svg>
+          <span id="texto-tema">Tema claro</span>
+        </button>
       </div>
     </aside>
 
