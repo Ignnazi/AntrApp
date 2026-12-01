@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4;
+    margin: 1.6cm 1.5cm 1.8cm 1.5cm;
+  }
+  body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9.5pt;
+    color: #0f172a;
+    line-height: 1.45;
+  }
+  .cabecera { width: 100%; border-bottom: 2px solid #2563eb; padding-bottom: 6pt; }
+  .cabecera td { vertical-align: bottom; }
+  .marca { font-size: 18pt; font-weight: bold; color: #2563eb; }
+  .marca-sub { font-size: 8pt; color: #64748b; }
+  .derecha { text-align: right; font-size: 8pt; color: #64748b; }
+  h1 { font-size: 14pt; margin: 14pt 0 2pt 0; color: #0f172a; }
+  h2 {
+    font-size: 10pt;
+    margin: 14pt 0 6pt 0;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3pt;
+  }
+  table.datos { width: 100%; border-collapse: collapse; margin-top: 6pt; }
+  table.datos td { padding: 3pt 4pt; font-size: 9pt; border-bottom: 1px solid #f1f5f9; }
+  table.datos td.etq { color: #64748b; width: 22%; }
+  table.indicadores { width: 100%; border-collapse: collapse; }
+  table.indicadores th {
+    text-align: left; font-size: 8pt; color: #64748b; text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0; padding: 4pt;
+  }
+  table.indicadores td { padding: 5pt 4pt; border-bottom: 1px solid #f1f5f9; font-size: 9.5pt; }
+  .valor { font-size: 12pt; font-weight: bold; color: #0f172a; }
+  .clase { font-size: 8pt; color: #64748b; }
+  table.graficos { width: 100%; margin-top: 4pt; }
+  table.graficos td { vertical-align: middle; }
+  .caja {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 8pt;
+  }
+  .caja-linea { font-size: 9pt; color: #334155; padding: 2pt 0; }
+  .caja-num { font-size: 13pt; font-weight: bold; color: #2563eb; }
+  p { margin: 0 0 6pt 0; }
+  .reco p { font-size: 9pt; color: #334155; }
+  .pie {
+    margin-top: 16pt;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6pt;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+  .firma { margin-top: 22pt; font-size: 9pt; }
+  .firma .linea { border-top: 1px solid #cbd5e1; width: 55%; padding-top: 3pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<table class="cabecera">
+  <tr>
+    <td>
+      <div class="marca">AntrApp</div>
+      <div class="marca-sub">Evaluación antropométrica estandarizada</div>
+    </td>
+    <td class="derecha">
+      Informe N° {{ '%04d'|format(evaluacion.id) }}<br>
+      Emitido {{ fecha_emision }}
+    </td>
+  </tr>
+</table>
+
+<h1>Informe de composición corporal</h1>
+
+<table class="datos">
+  <tr>
+    <td class="etq">Evaluado</td><td>{{ evaluado.nombre_completo }}</td>
+    <td class="etq">RUT / ID</td><td>{{ evaluado.rut_id }}</td>
+  </tr>
+  <tr>
+    <td class="etq">Sexo</td><td>{{ sexo_texto }}</td>
+    <td class="etq">Nacimiento</td><td>{{ fecha_nacimiento }}</td>
+  </tr>
+  <tr>
+    <td class="etq">Fecha de medición</td><td>{{ evaluacion.fecha_evaluacion.strftime('%d-%m-%Y %H:%M') }}</td>
+    <td class="etq">Ecuación</td><td>{{ ecuacion_nombre }}</td>
+  </tr>
+  <tr>
+    <td class="etq">Peso</td><td>{{ numero(evaluacion.peso_kg, 1) }} kg</td>
+    <td class="etq">Talla</td><td>{{ numero(evaluacion.talla_m, 2) }} m</td>
+  </tr>
+</table>
+
+<h2>Composición corporal</h2>
+<table class="graficos">
+  <tr>
+    <td width="42%" align="center">
+      {% if imagen_dona %}<img src="{{ imagen_dona }}" width="185">{% endif %}
+    </td>
+    <td width="58%">
+      <div class="caja">
+        <div class="caja-linea">Masa grasa</div>
+        <div class="caja-num">{{ numero(resultado.kg_masa_grasa, 1) }} kg</div>
+        <div class="caja-linea">&nbsp;</div>
+        <div class="caja-linea">Masa libre de grasa</div>
+        <div class="caja-num">{{ numero(resultado.kg_masa_libre_grasa, 1) }} kg</div>
+        <div class="caja-linea">&nbsp;</div>
+        <div class="caja-linea">Clasificación: {{ resultado.clasificacion_grasa if resultado else '—' }}</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if imagen_barra %}
+<h2>Índice de masa corporal</h2>
+<img src="{{ imagen_barra }}" width="470">
+{% endif %}
+
+<h2>Indicadores</h2>
+<table class="indicadores">
+  <tr>
+    <th>Indicador</th>
+    <th>Valor</th>
+    <th>Clasificación</th>
+  </tr>
+  <tr>
+    <td>Índice de masa corporal (IMC)</td>
+    <td><span class="valor">{{ numero(resultado.imc, 1) }}</span> <span class="clase">kg/m²</span></td>
+    <td>{{ resultado.clasificacion_imc if resultado else '—' }}</td>
+  </tr>
+  <tr>
+    <td>Índice cintura-cadera (ICC)</td>
+    <td><span class="valor">{{ numero(resultado.icc, 3) }}</span></td>
+    <td>{{ resultado.clasificacion_icc if resultado else '—' }}</td>
+  </tr>
+  <tr>
+    <td>Porcentaje de masa grasa</td>
+    <td><span class="valor">{{ numero(resultado.pct_masa_grasa, 1) }}</span> <span class="clase">%</span></td>
+    <td>{{ resultado.clasificacion_grasa if resultado else '—' }}</td>
+  </tr>
+</table>
+
+<h2>Pliegues cutáneos registrados</h2>
+<table class="indicadores">
+  <tr><th>Sitio</th><th>Valor</th></tr>
+  {% for pliegue in pliegues %}
+  <tr><td>{{ pliegue.nombre }}</td><td>{{ pliegue.valor }} mm</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Recomendaciones educativas</h2>
+<div class="reco">
+  {% for parrafo in recomendaciones %}
+  <p>{{ parrafo }}</p>
+  {% endfor %}
+</div>
+
+{% if evaluacion.observaciones %}
+<h2>Observaciones del evaluador</h2>
+<p>{{ evaluacion.observaciones }}</p>
+{% endif %}
+
+<div class="firma">
+  <div class="linea">
+    {{ config.nombre_profesional if config and config.nombre_profesional else 'Profesional evaluador' }}<br>
+    {{ config.titulo_rol if config and config.titulo_rol else '' }}
+  </div>
+</div>
+
+<div class="pie">
+  Documento generado localmente por AntrApp el {{ fecha_emision }}. No se transmitió ningún dato a internet.
+  Las recomendaciones son de carácter general y educativo; este informe no constituye diagnóstico médico
+  ni prescripción clínica. Datos biométricos resguardados conforme a la Ley N° 19.628.
+</div>
+
+</body>
+</html>

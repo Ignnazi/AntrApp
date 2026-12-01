@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}Configuración{% endblock %}
+{% block encabezado %}Configuración{% endblock %}
+{% block subtitulo %}Identidad del profesional, ecuación por defecto y respaldo local{% endblock %}
+
+{% block contenido %}
+<div class="dos-columnas angostas">
+  <form id="formulario-config" class="formulario">
+    <section class="grupo">
+      <h2>Datos del profesional</h2>
+      <p class="ayuda">Se estampan en el encabezado de cada reporte PDF.</p>
+      <label class="ancho">Nombre
+        <input id="nombre_profesional" type="text" value="{{ config.nombre_profesional if config else '' }}">
+      </label>
+      <label class="ancho">Título o rol
+        <input id="titulo_rol" type="text" placeholder="Kinesiólogo · Evaluador"
+               value="{{ config.titulo_rol if config else '' }}">
+      </label>
+      <label class="ancho">Ecuación por defecto
+        <select id="ecuacion_defecto">
+          {% for clave, eq in ecuaciones.items() %}
+          <option value="{{ clave }}"
+            {{ 'selected' if config and config.ecuacion_defecto == clave }}>{{ eq.nombre }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="acciones-form">
+        <button type="submit" class="boton primario">Guardar configuración</button>
+      </div>
+    </section>
+  </form>
+
+  <div class="columna">
+    <section class="bloque">
+      <h2>Respaldo de datos</h2>
+      <p class="ayuda">
+        Toda la información vive en un único archivo SQLite dentro del equipo.
+        Descárgalo para conservar una copia o para moverla a otro computador.
+      </p>
+      <a class="boton" href="/api/respaldo">Descargar respaldo .db</a>
+    </section>
+
+    <section class="bloque">
+      <h2>Estado local</h2>
+      <dl class="datos">
+        <dt>Evaluados registrados</dt>
+        <dd>{{ total_evaluados }}</dd>
+        <dt>Modo</dt>
+        <dd>Monopuesto · 100% offline</dd>
+        <dt>Privacidad</dt>
+        <dd>Datos biométricos almacenados solo en este equipo</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/estaticos/js/configuracion.js"></script>
+{% endblock %}

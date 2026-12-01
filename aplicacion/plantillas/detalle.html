@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ evaluado.nombre_completo }}{% endblock %}
+{% block encabezado %}{{ evaluado.nombre_completo }}{% endblock %}
+{% block subtitulo %}{{ evaluado.rut_id }} · {{ 'Masculino' if evaluado.sexo == 'M' else 'Femenino' }}{% endblock %}
+{% block acciones %}
+  <a href="/nuevo?evaluado_id={{ evaluado.id }}" class="boton primario">Nueva medición</a>
+{% endblock %}
+
+{% block contenido %}
+{% if fichas %}
+{% set ultima = fichas[0] %}
+<section class="metricas">
+  <div class="metrica">
+    <span class="metrica-valor">{{ '%.1f'|format(ultima.resultado.imc) if ultima.resultado else '—' }}</span>
+    <span class="metrica-etiqueta">IMC · {{ ultima.resultado.clasificacion_imc if ultima.resultado }}</span>
+  </div>
+  <div class="metrica">
+    <span class="metrica-valor">{{ '%.1f'|format(ultima.resultado.pct_masa_grasa) if ultima.resultado and ultima.resultado.pct_masa_grasa else '—' }}%</span>
+    <span class="metrica-etiqueta">Masa grasa · {{ ultima.resultado.clasificacion_grasa if ultima.resultado }}</span>
+  </div>
+  <div class="metrica">
+    <span class="metrica-valor">{{ '%.3f'|format(ultima.resultado.icc) if ultima.resultado else '—' }}</span>
+    <span class="metrica-etiqueta">ICC · {{ ultima.resultado.clasificacion_icc if ultima.resultado }}</span>
+  </div>
+  <div class="metrica">
+    <span class="metrica-valor">{{ ultima.evaluacion.fecha_evaluacion.strftime('%d-%m-%Y') }}</span>
+    <span class="metrica-etiqueta">Última evaluación</span>
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="bloque-titulo">
+    <h2>Evolución entre controles</h2>
+    <a class="enlace" href="/api/evaluaciones/{{ ultima.evaluacion.id }}/pdf">Descargar último PDF</a>
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Peso (kg)</th>
+        <th>IMC</th>
+        <th>% grasa</th>
+        <th>Δ % grasa</th>
+        <th>ICC</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ficha in fichas %}
+      <tr>
+        <td>{{ ficha.evaluacion.fecha_evaluacion.strftime('%d-%m-%Y') }}</td>
+        <td>{{ '%.1f'|format(ficha.evaluacion.peso_kg) }}</td>
+        <td>{{ '%.1f'|format(ficha.resultado.imc) if ficha.resultado else '—' }}</td>
+        <td>{{ '%.1f'|format(ficha.resultado.pct_masa_grasa) if ficha.resultado and ficha.resultado.pct_masa_grasa else '—' }}</td>
+        <td>
+          {% if ficha.delta is not none %}
+            <span class="{{ 'baja' if ficha.delta < 0 else ('sube' if ficha.delta > 0 else 'igual') }}">
+              {{ '%+.1f'|format(ficha.delta) }}
+            </span>
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ '%.3f'|format(ficha.resultado.icc) if ficha.resultado else '—' }}</td>
+        <td class="derecha">
+          <a class="boton chico" href="/api/evaluaciones/{{ ficha.evaluacion.id }}/pdf">PDF</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if ultima.resultado and ultima.resultado.recomendaciones %}
+<section class="bloque">
+  <div class="bloque-titulo"><h2>Recomendaciones emitidas</h2></div>
+  <div class="recomendaciones">
+    {% for parrafo in ultima.resultado.recomendaciones.split('\n\n') %}
+      <p>{{ parrafo }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% else %}
+<div class="vacio">
+  <p>Este evaluado todavía no tiene mediciones registradas.</p>
+  <a href="/nuevo?evaluado_id={{ evaluado.id }}" class="boton primario">Registrar la primera</a>
+</div>
+{% endif %}
+{% endblock %}

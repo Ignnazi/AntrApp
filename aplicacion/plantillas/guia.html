@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block titulo %}Manual de medidas{% endblock %}
+{% block encabezado %}Manual de medidas{% endblock %}
+{% block subtitulo %}Sitios anatómicos y protocolo de medición estándar{% endblock %}
+
+{% block contenido %}
+<section class="bloque">
+  <h2>Cómo tomar una medición confiable</h2>
+  <div class="pasos">
+    <div class="paso">
+      <span class="paso-num">1</span>
+      <div>
+        <strong>Prepara al evaluado</strong>
+        <p>Medición en ropa ligera, sin calzado, con el cuerpo relajado y los brazos junto al torso.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <span class="paso-num">2</span>
+      <div>
+        <strong>Marca los puntos anatómicos</strong>
+        <p>Ubica cada sitio antes de medir. Tomar los pliegues siempre en el lado derecho del cuerpo.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <span class="paso-num">3</span>
+      <div>
+        <strong>Mide dos veces</strong>
+        <p>Registra dos lecturas por sitio y usa el promedio. El error técnico de medición debe mantenerse bajo el 5%.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <span class="paso-num">4</span>
+      <div>
+        <strong>Registra inmediatamente</strong>
+        <p>Ingresa los valores en la aplicación durante la sesión. La validación avisará si algún dato queda fuera de rango.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="bloque-titulo">
+    <h2>Sitios de pliegues</h2>
+    <span class="insignia">Milímetros</span>
+  </div>
+  <div class="guia-grid">
+    {% for clave, sitio in sitios_pliegue.items() %}
+    <article class="guia-item">
+      <div class="guia-cabecera">
+        <h3>{{ sitio.nombre }}</h3>
+        <span class="insignia suave">{{ sitio.zona }}</span>
+      </div>
+      <p>{{ sitio.indicacion }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="bloque-titulo">
+    <h2>Ecuaciones disponibles</h2>
+  </div>
+  <div class="guia-grid">
+    {% for clave, eq in ecuaciones.items() %}
+    <article class="guia-item">
+      <h3>{{ eq.nombre }}</h3>
+      <p>{{ eq.descripcion }}</p>
+      {% if eq.sitios %}
+      <p class="tenue">Requiere: {{ eq.sitios|join(', ') }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloque">
+  <h2>Perímetros de referencia</h2>
+  <table class="tabla">
+    <thead><tr><th>Medida</th><th>Procedimiento</th></tr></thead>
+    <tbody>
+      <tr><td>Cintura</td><td>Cinta horizontal en la cintura natural, al final de una espiración normal.</td></tr>
+      <tr><td>Cadera</td><td>Cinta horizontal en la máxima protuberancia glútea, con los pies juntos.</td></tr>
+      <tr><td>Brazo</td><td>Cinta perpendicular al eje del brazo, en el punto medio entre acromion y olécranon.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="aviso-legal">
+  <strong>Límite de responsabilidad</strong>
+  <p>
+    AntrApp es un sistema de apoyo al cálculo y presentación de datos antropométricos.
+    Las recomendaciones emitidas son de carácter general y educativo. El software no
+    emite diagnósticos médicos ni prescripciones clínicas individualizadas.
+  </p>
+</section>
+{% endblock %}
